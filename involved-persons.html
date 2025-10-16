@@ -1,0 +1,99 @@
+<!-- involved-persons.html (UPDATED to show Mobile and Address) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Individuals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="aaindex.html">SoilGuard Solutions</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pollution.html">Pollution Explained</a></li>
+                    <li><a href="solutions.html">Solutions & Prevention</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="get-involved.html">Get Involved</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="involved-persons.html">view_Regi</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="registered-persons-list">
+            <div class="container">
+                <h2>Our Registered Supporters</h2>
+                <p>Here are the individuals who have registered to get involved with SoilGuard Solutions.</p>
+
+                <div id="persons-container">
+                    <!-- Registered persons will be loaded here by JavaScript -->
+                    <p id="no-persons-message">No one has registered yet. Be the first!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <!-- Your existing footer content -->
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const personsContainer = document.getElementById('persons-container');
+            const noPersonsMessage = document.getElementById('no-persons-message');
+
+            let registeredPersons = JSON.parse(localStorage.getItem('registeredPersons')) || [];
+
+            if (registeredPersons.length > 0) {
+                noPersonsMessage.style.display = 'none'; // Hide "no persons" message
+
+                registeredPersons.forEach(person => {
+                    const personCard = document.createElement('div');
+                    personCard.classList.add('person-card'); // Add a class for styling
+
+                    personCard.innerHTML = `
+                        <h3>${person.name}</h3>
+                        <p><strong>Email:</strong> ${person.email}</p>
+                        <p><strong>Mobile:</strong> ${person.mobile || 'Not provided'}</p> <!-- Display mobile -->
+                        <p><strong>Address:</strong> ${person.address || 'Not provided'}</p> <!-- Display address -->
+                        <p><strong>Interest:</strong> ${person.interest || 'Not specified'}</p>
+                        <p><strong>Volunteer:</strong> ${person.volunteer ? 'Yes' : 'No'}</p>
+                        <p><small>Registered on: ${person.registeredDate}</small></p>
+                    `;
+                    personsContainer.appendChild(personCard);
+                });
+            } else {
+                noPersonsMessage.style.display = 'block'; // Show "no persons" message
+            }
+        });
+    </script>
+    <style>
+        /* Basic styling for person cards (add to your style.css or here) */
+        .person-card {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .person-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .person-card p {
+            margin-bottom: 5px;
+            line-height: 1.5;
+        }
+    </style>
+</body>
+</html>

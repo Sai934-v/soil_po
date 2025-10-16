@@ -1,18 +1,17 @@
+<!-- get-involved.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get Involved - Register - SoilGuard Solutions</title>
+    <title>Get Involved - Register</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
         <div class="container">
             <div class="logo">
-                <a href="index1.html">SoilGuard Solutions</a>
+                <a href="aaindex.html">SoilGuard Solutions</a>
             </div>
             <nav>
                 <ul>
@@ -20,8 +19,9 @@
                     <li><a href="pollution.html">Pollution Explained</a></li>
                     <li><a href="solutions.html">Solutions & Prevention</a></li>
                     <li><a href="resources.html">Resources</a></li>
-                    <li><a href="get-involved.html" class="active">Get Involved</a></li> <!-- 'active' class for current page -->
+                    <li><a href="get-involved.html">Get Involved</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="involved-persons.html">view_Regi</a></li>
                 </ul>
             </nav>
         </div>
@@ -30,148 +30,84 @@
     <main>
         <section id="registration-form">
             <div class="container">
-                <h2>Join the SoilGuard Movement!</h2>
-                <p class="intro-text">Register with SoilGuard Solutions to become a part of our community dedicated to protecting soil health. Your involvement makes a difference!</p>
+                <h2>Register to Get Involved!</h2>
+                <p>Join us in safeguarding our soil. Fill out the form below to register your interest.</p>
 
-                <div class="form-container">
-                    <form action="#" method="POST"> <!-- action="#" means form will submit to the current page. For real use, this would be a backend endpoint -->
-                        <div class="form-group">
-                            <label for="fullName">Full Name</label>
-                            <input type="text" id="fullName" name="fullName" required>
-                        </div>
+                <form id="involved-person-form">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required> <!-- Changed <email> to <input type="email"> -->
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number:</label>
+                        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="e.g., 1234567890"> <!-- Added Mobile Number -->
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea id="address" name="address" rows="3"></textarea> <!-- Added Address -->
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Area of Interest:</label>
+                        <textarea id="interest" name="interest" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="volunteer" name="volunteer">
+                        <label for="volunteer">I'm interested in volunteering.</label>
+                    </div>
+                    <button type="submit" class="btn primary">Register Now</button>
+                </form>
 
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="address">Full Address</label>
-                            <textarea id="address" name="address" rows="4" required></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="aadhaarNumber">Aadhaar Number</label>
-                            <input type="text" id="aadhaarNumber" name="aadhaarNumber" pattern="[0-9]{12}" title="Aadhaar number must be 12 digits" required>
-                            <small>Please enter your 12-digit Aadhaar number. (Note: For real applications, handle sensitive data securely.)</small>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="howToContribute">How would you like to contribute?</label>
-                            <select id="howToContribute" name="howToContribute">
-                                <option value="volunteer">Volunteer for Cleanup Events</option>
-                                <option value="advocate">Advocate for Policy Changes</option>
-                                <option value="donate">Make a Donation</option>
-                                <option value="share">Share Information & Resources</option>
-                                <option value="other">Other (Please specify in comments)</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="comments">Comments / Specific Interests (Optional)</label>
-                            <textarea id="comments" name="comments" rows="3"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn primary">Register Now</button>
-                    </form>
-                </div>
-
-                <div class="other-ways-to-help">
-                    <h3>Other Ways to Get Involved:</h3>
-                    <ul>
-                        <li><a href="get-involved.html#donate">Donate to Support Our Work</a></li>
-                        <li><a href="get-involved.html#volunteer">Find Local Volunteer Opportunities</a></li>
-                        <li><a href="get-involved.html#advocate">Learn About Policy Advocacy</a></li>
-                    </ul>
-                </div>
-
+                <p id="form-message" style="margin-top: 20px; color: green;"></p>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>SoilGuard Solutions</h4>
-                    <p>Protecting Our Planet, One Soil at a Time.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><img src="images/facebook-icon.png" alt="Facebook"></a>
-                        <a href="#" aria-label="Twitter"><img src="images/twitter-icon.png" alt="Twitter"></a>
-                        <a href="#" aria-label="LinkedIn"><img src="images/linkedin-icon.png" alt="LinkedIn"></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="solutions.html">Our Solutions</a></li>
-                        <li><a href="news.html">News & Blog</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Get Involved</h4>
-                    <ul>
-                        <li><a href="get-involved.html#donate">Donate</a></li>
-                        <li><a href="get-involved.html#volunteer">Volunteer</a></li>
-                        <li><a href="get-involved.html#advocate">Advocate</a></li>
-                        <li><a href="#" id="open-newsletter">Newsletter Sign-up</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 SoilGuard Solutions. All rights reserved.</p>
-            </div>
-        </div>
+        <!-- Your existing footer content -->
     </footer>
 
-    <!-- AI Chatbot Container (hidden by default) -->
-    <div id="chatbot-container">
-        <div id="chatbot-header">
-            <h3>SoilBot</h3>
-            <button id="close-chatbot" onclick="toggleChat()">&times;</button>
-        </div>
-        <div id="chatbot-messages">
-            <div class="message bot">Hello! I'm SoilBot. How can I assist you with soil pollution today?</div>
-        </div>
-        <div id="chatbot-input">
-            <input type="text" id="user-input" placeholder="Ask SoilBot anything...">
-            <button id="send-btn">Send</button>
-        </div>
-    </div>
-
     <script>
-        function toggleChat() {
-            const chatbot = document.getElementById('chatbot-container');
-            chatbot.classList.toggle('active');
-        }
+        document.getElementById('involved-person-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
 
-        document.getElementById('send-btn').addEventListener('click', function() {
-            const userInput = document.getElementById('user-input');
-            const messagesContainer = document.getElementById('chatbot-messages');
-            if (userInput.value.trim() !== '') {
-                const userMessage = document.createElement('div');
-                userMessage.classList.add('message', 'user');
-                userMessage.textContent = userInput.value;
-                messagesContainer.appendChild(userMessage);
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const mobile = document.getElementById('mobile').value; // Get mobile number
+            const address = document.getElementById('address').value; // Get address
+            const interest = document.getElementById('interest').value;
+            const volunteer = document.getElementById('volunteer').checked;
 
-                setTimeout(() => {
-                    const botMessage = document.createElement('div');
-                    botMessage.classList.add('message', 'bot');
-                    botMessage.textContent = "I'm still learning! For now, please browse our site for detailed info, or try asking about 'soil types' or 'pollution causes'.";
-                    messagesContainer.appendChild(botMessage);
-                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
-                }, 500);
+            if (name && email) { // Still require name and email for basic validation
+                // Get existing registered persons from localStorage, or initialize an empty array
+                let registeredPersons = JSON.parse(localStorage.getItem('registeredPersons')) || [];
 
-                userInput.value = '';
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                // Add the new person with all fields
+                registeredPersons.push({
+                    name: name,
+                    email: email,
+                    mobile: mobile, // Store mobile number
+                    address: address, // Store address
+                    interest: interest,
+                    volunteer: volunteer,
+                    registeredDate: new Date().toLocaleDateString()
+                });
+
+                // Save updated list back to localStorage
+                localStorage.setItem('registeredPersons', JSON.stringify(registeredPersons));
+
+                document.getElementById('form-message').textContent = 'Thank you for registering! Your information has been saved.';
+                document.getElementById('involved-person-form').reset(); // Clear the form
+
+                // Optionally, navigate to the involved-persons.html page
+                // window.location.href = 'involved-persons.html';
+            } else {
+                document.getElementById('form-message').textContent = 'Please fill in all required fields (Name and Email).';
+                document.getElementById('form-message').style.color = 'red';
             }
-        });
-
-        document.getElementById('open-newsletter').addEventListener('click', function(event) {
-            event.preventDefault();
-            alert("Thanks for your interest! Please sign up for our newsletter to get updates.");
         });
     </script>
 </body>

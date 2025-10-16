@@ -13,16 +13,17 @@
     <header>
         <div class="container">
             <div class="logo">
-                <a href="index1.html">SoilGuard Solutions</a>
+                <a href="aaindex.html">SoilGuard Solutions</a>
             </div>
             <nav>
                 <ul>
                     <li><a href="about.html">About Us</a></li>
-                    <li><a href="pollution.html">Pollution Explained</a></li>
-                    <li><a href="solutions.html">Solutions & Prevention</a></li>
+                    <li><a href="pollution.html">Pollution Exp</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
                     <li><a href="resources.html">Resources</a></li>
                     <li><a href="get-involved.html">Get Involved</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="involved-persons.html">view_Regi</a></li>
                 </ul>
             </nav>
         </div>
@@ -36,6 +37,7 @@
                 <div class="hero-buttons">
                     <a href="pollution.html" class="btn primary">Learn More</a>
                     <a href="get-involved.html" class="btn secondary">Get Involved</a>
+                    
                     <button class="btn chat-btn" onclick="toggleChat()">Chat with SoilBot</button>
                 </div>
             </div>
@@ -138,16 +140,74 @@
         </div>
     </div>
 
+    <!-- ... (rest of your aaindex.html content) ... -->
+
     <script>
+        const predefinedQuestions = [
+            "What is soil pollution?",
+            "What are the main causes of soil pollution?",
+            "How does soil pollution affect human health?",
+            "What are the impacts on plants and crops?",
+            "Can soil pollution affect water sources?",
+            "What is soil remediation?",
+            "What are some common soil pollutants?",
+            "How can individuals help prevent soil pollution?",
+            "What are sustainable farming practices?",
+            "What is SoilGuard Solutions' mission?",
+            "Why is biodiversity important in soil?",
+            "How does waste disposal lead to soil pollution?",
+            "Are microplastics a threat to soil?",
+            "What is bioremediation?",
+            "How does soil health impact climate change?"
+        ];
+
         function toggleChat() {
             const chatbot = document.getElementById('chatbot-container');
+            const messagesContainer = document.getElementById('chatbot-messages');
             chatbot.classList.toggle('active');
-            // Ensure messages scroll to bottom when opening
+
             if (chatbot.classList.contains('active')) {
-                const messagesContainer = document.getElementById('chatbot-messages');
-                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                // Clear previous messages when opening (optional, or keep a history)
+                // messagesContainer.innerHTML = ''; 
+                
+                // Add the initial greeting and questions if it's the first time or cleared
+                if (messagesContainer.children.length <= 1) { // Check if only the initial bot message or less is present
+                    messagesContainer.innerHTML = `<div class="message bot">Hello! I'm SoilBot, your guide to soil health. How can I assist you today? You can type a question, or click on one of these topics:</div>`;
+                    
+                    predefinedQuestions.forEach(question => {
+                        const questionOptionDiv = document.createElement('div');
+                        questionOptionDiv.classList.add('message', 'question-option');
+                        questionOptionDiv.textContent = question;
+                        questionOptionDiv.onclick = () => sendPredefinedQuestion(question);
+                        messagesContainer.appendChild(questionOptionDiv);
+                    });
+                }
+                messagesContainer.scrollTop = messagesContainer.scrollHeight; // Scroll to bottom
             }
         }
+
+        // Function to handle clicking on a predefined question
+        function sendPredefinedQuestion(question) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            
+            // Display the question as if the user typed it
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.classList.add('message', 'user');
+            userMessageDiv.textContent = question;
+            messagesContainer.appendChild(userMessageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Get bot response for this question
+            setTimeout(() => {
+                const botResponse = generateBotResponse(question.toLowerCase());
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.classList.add('message', 'bot');
+                botMessageDiv.textContent = botResponse;
+                messagesContainer.appendChild(botMessageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 500); // Shorter delay for predefined questions
+        }
+
 
         document.getElementById('send-btn').addEventListener('click', function() {
             processUserInput();
@@ -189,7 +249,40 @@
 
         // --- SIMULATED BOT RESPONSE LOGIC (NOT REAL AI) ---
         function generateBotResponse(query) {
-            if (query.includes('hello') || query.includes('hi')) {
+            // Enhanced responses for predefined questions
+            if (query.includes('what is soil pollution')) {
+                return "Soil pollution is the contamination of soil with harmful substances (pollutants) that negatively impact its quality, fertility, and the health of living organisms, including humans.";
+            } else if (query.includes('main causes of soil pollution')) {
+                return "The main causes include industrial waste discharge, excessive use of agricultural chemicals (pesticides, herbicides, fertilizers), improper disposal of solid waste, deforestation, mining activities, and urbanization.";
+            } else if (query.includes('how does soil pollution affect human health')) {
+                return "Soil pollution can harm human health through direct contact, inhalation of contaminated dust, or consumption of food grown in polluted soil. This can lead to various illnesses, developmental issues, and even cancer.";
+            } else if (query.includes('impacts on plants and crops')) {
+                return "For plants and crops, soil pollution can inhibit growth, reduce yields, decrease nutritional value, make them toxic, and even cause them to die, impacting food security.";
+            } else if (query.includes('can soil pollution affect water sources')) {
+                return "Yes, absolutely. Pollutants from the soil can leach into groundwater or runoff into surface water bodies (rivers, lakes), contaminating drinking water sources and harming aquatic ecosystems.";
+            } else if (query.includes('what is soil remediation')) {
+                return "Soil remediation refers to techniques used to remove, transform, or contain soil contaminants to restore polluted soil to a safe and usable state. Examples include bioremediation, phytoremediation, and chemical treatment.";
+            } else if (query.includes('what are some common soil pollutants')) {
+                return "Common soil pollutants include heavy metals (lead, mercury, cadmium), petroleum hydrocarbons, pesticides, herbicides, industrial chemicals (PCBs, dioxins), microplastics, and radioactive substances.";
+            } else if (query.includes('how can individuals help prevent soil pollution')) {
+                return "Individuals can help by reducing chemical use in gardens, composting organic waste, recycling properly, disposing of hazardous waste responsibly, reducing consumption, and supporting sustainable agriculture.";
+            } else if (query.includes('what are sustainable farming practices')) {
+                return "Sustainable farming practices include crop rotation, organic farming, reduced tillage, integrated pest management, precision agriculture, and using organic fertilizers to maintain soil health and reduce pollution.";
+            } else if (query.includes("what is soilguard solutions' mission")) {
+                return "SoilGuard Solutions is dedicated to protecting our planet's soil by raising awareness about soil pollution, promoting sustainable practices, facilitating knowledge sharing, and advocating for policy changes that ensure soil health.";
+            } else if (query.includes('why is biodiversity important in soil')) {
+                return "Soil biodiversity (microbes, insects, worms) is crucial for nutrient cycling, decomposition, soil structure, disease suppression, and overall soil fertility. Loss of this biodiversity impairs essential ecosystem services.";
+            } else if (query.includes('how does waste disposal lead to soil pollution')) {
+                return "Improper waste disposal, especially in landfills or open dumping, allows hazardous substances, plastics, and chemicals to leach into the surrounding soil, contaminating it over time.";
+            } else if (query.includes('are microplastics a threat to soil')) {
+                return "Yes, microplastics are an emerging threat. They can alter soil structure, reduce water retention, harm soil organisms, and potentially transfer contaminants to plants and the food chain.";
+            } else if (query.includes('what is bioremediation')) {
+                return "Bioremediation is a biological process that uses microorganisms (bacteria, fungi) or plants to break down, degrade, or detoxify contaminants in soil, turning them into less harmful substances.";
+            } else if (query.includes('how does soil health impact climate change')) {
+                return "Healthy soil plays a vital role in climate regulation by storing carbon (carbon sequestration) and reducing greenhouse gas emissions. Degraded soil releases carbon, contributing to climate change.";
+            }
+            // Existing general responses
+            else if (query.includes('hello') || query.includes('hi')) {
                 return "Hello there! How can I help you learn about soil pollution today?";
             } else if (query.includes('soil pollution causes') || query.includes('what causes soil pollution')) {
                 return "Soil pollution is mainly caused by industrial waste, agricultural chemicals (pesticides, fertilizers), improper waste disposal, deforestation, and urbanization. These introduce harmful substances into the soil.";
