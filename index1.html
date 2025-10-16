@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoilGuard Solutions - Protecting Our Planet, One Soil at a Time</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Optional: Google Fonts for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index1.html">SoilGuard Solutions</a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="pollution.html">Pollution Explained</a></li>
+                    <li><a href="solutions.html">Solutions & Prevention</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="get-involved.html">Get Involved</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>Safeguarding Our Soil: The Foundation of Life.</h1>
+                <p>Explore the causes, impacts, and solutions to soil pollution. Take action with SoilGuard Solutions.</p>
+                <div class="hero-buttons">
+                    <a href="pollution.html" class="btn primary">Learn More</a>
+                    <a href="get-involved.html" class="btn secondary">Get Involved</a>
+                    <button class="btn chat-btn" onclick="toggleChat()">Chat with SoilBot</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-soil-matters" class="dark-bg">
+            <div class="container">
+                <h2>Why Soil Matters</h2>
+                <p>Soil is the cornerstone of life on Earth, supporting food production, filtering water, hosting biodiversity, and regulating climate. Its health is directly linked to our well-being and the planet's future.</p>
+                
+            </div>
+        </section>
+
+        <section id="problem-solution-overview">
+            <div class="container">
+                <h2>The Challenge & Our Mission</h2>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <h3>The Problem</h3>
+                        <p>Soil pollution, driven by industrial waste, agricultural chemicals, and improper waste disposal, degrades ecosystems and poses severe risks to human health and food security.</p>
+                        
+                    </div>
+                    <div class="overview-item">
+                        <h3>Our Solutions</h3>
+                        <p>SoilGuard Solutions advocates for sustainable practices, innovative remediation technologies, and community engagement to restore and protect our invaluable soil resources.</p>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latest-news">
+            <div class="container">
+                <h2>Latest News</h2>
+                <div class="news-grid">
+                    <article class="news-item">
+                        <h3>New Report: Impact of Microplastics on Soil</h3>
+                        <p>A groundbreaking study reveals the alarming effects of microplastic contamination on soil fertility and microbial life...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </article>
+                    <article class="news-item">
+                        <h3>Community Cleanup Initiative Success!</h3>
+                        <p>Volunteers across 10 cities participated in our annual soil health cleanup, removing tons of waste and restoring local parks...</p>
+                        <a href="#" class="read-more">Read More</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>SoilGuard Solutions</h4>
+                    <p>Protecting Our Planet, One Soil at a Time.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><img src="images/facebook-icon.png" alt="Facebook"></a>
+                        <a href="#" aria-label="Twitter"><img src="images/twitter-icon.png" alt="Twitter"></a>
+                        <a href="#" aria-label="LinkedIn"><img src="images/linkedin-icon.png" alt="LinkedIn"></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="solutions.html">Our Solutions</a></li>
+                        <li><a href="news.html">News & Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Get Involved</h4>
+                    <ul>
+                        <li><a href="get-involved.html#donate">Donate</a></li>
+                        <li><a href="get-involved.html#volunteer">Volunteer</a></li>
+                        <li><a href="get-involved.html#advocate">Advocate</a></li>
+                        <li><a href="#" id="open-newsletter">Newsletter Sign-up</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 SoilGuard Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot Container (hidden by default) -->
+    <div id="chatbot-container">
+        <div id="chatbot-header">
+            <h3>SoilBot</h3>
+            <button id="close-chatbot" onclick="toggleChat()">&times;</button>
+        </div>
+        <div id="chatbot-messages">
+            <div class="message bot">Hello! I'm SoilBot, your guide to soil health. How can I assist you today?</div>
+        </div>
+        <div id="chatbot-input">
+            <input type="text" id="user-input" placeholder="Ask SoilBot anything...">
+            <button id="send-btn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const chatbot = document.getElementById('chatbot-container');
+            chatbot.classList.toggle('active');
+            // Ensure messages scroll to bottom when opening
+            if (chatbot.classList.contains('active')) {
+                const messagesContainer = document.getElementById('chatbot-messages');
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        }
+
+        document.getElementById('send-btn').addEventListener('click', function() {
+            processUserInput();
+        });
+
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                processUserInput();
+            }
+        });
+
+        function processUserInput() {
+            const userInput = document.getElementById('user-input');
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const userText = userInput.value.trim();
+
+            if (userText === '') {
+                return; // Don't send empty messages
+            }
+
+            // Display user message
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.classList.add('message', 'user');
+            userMessageDiv.textContent = userText;
+            messagesContainer.appendChild(userMessageDiv);
+            userInput.value = ''; // Clear input
+            messagesContainer.scrollTop = messagesContainer.scrollHeight; // Scroll to bottom
+
+            // Simulate bot response after a short delay
+            setTimeout(() => {
+                const botResponse = generateBotResponse(userText.toLowerCase());
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.classList.add('message', 'bot');
+                botMessageDiv.textContent = botResponse;
+                messagesContainer.appendChild(botMessageDiv);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight; // Scroll to bottom
+            }, 800); // Simulate network delay
+        }
+
+        // --- SIMULATED BOT RESPONSE LOGIC (NOT REAL AI) ---
+        function generateBotResponse(query) {
+            if (query.includes('hello') || query.includes('hi')) {
+                return "Hello there! How can I help you learn about soil pollution today?";
+            } else if (query.includes('soil pollution causes') || query.includes('what causes soil pollution')) {
+                return "Soil pollution is mainly caused by industrial waste, agricultural chemicals (pesticides, fertilizers), improper waste disposal, deforestation, and urbanization. These introduce harmful substances into the soil.";
+            } else if (query.includes('impacts of soil pollution') || query.includes('effects of soil pollution')) {
+                return "The impacts are severe: reduced crop yields, contaminated food and water, loss of biodiversity, and health risks to humans and animals. It degrades ecosystems and affects overall environmental quality.";
+            } else if (query.includes('prevent soil pollution') || query.includes('solutions for soil pollution')) {
+                return "To prevent soil pollution, we can adopt sustainable farming practices, properly dispose of waste, reduce chemical use, promote reforestation, and implement stricter industrial regulations. Bioremediation techniques can also help clean contaminated sites.";
+            } else if (query.includes('what is soilguard solutions')) {
+                return "SoilGuard Solutions is dedicated to protecting our planet's soil by raising awareness, promoting sustainable practices, facilitating knowledge sharing, and advocating for policy changes related to soil pollution prevention.";
+            } else if (query.includes('get involved') || query.includes('how can i help')) {
+                return "You can get involved by learning more on our 'Get Involved' page, volunteering for cleanup initiatives, donating to support our work, or simply adopting sustainable practices in your daily life!";
+            } else if (query.includes('thank you') || query.includes('thanks')) {
+                return "You're very welcome! Feel free to ask if you have more questions.";
+            } else if (query.includes('about us')) {
+                return "Our 'About Us' page details our mission and vision for a world with healthy soil. We focus on education, sustainable practices, and advocacy against soil pollution.";
+            }
+            else {
+                return "I'm still learning to understand more complex questions. For now, try asking about 'soil pollution causes', 'impacts of soil pollution', or 'how to prevent soil pollution'. You can also explore our website for more information!";
+            }
+        }
+
+        // Optional: Open newsletter signup with a simple alert (or link to a form)
+        document.getElementById('open-newsletter').addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent default link behavior
+            alert("Thanks for your interest! Please sign up for our newsletter to get updates.");
+            // In a real site, this would open a modal or link to a signup page.
+        });
+    </script>
+</body>
+</html>
